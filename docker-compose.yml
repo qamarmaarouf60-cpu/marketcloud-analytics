@@ -1,0 +1,92 @@
+x-hadoop-common: &hadoop-common
+  build:
+    context: .
+    dockerfile: docker/hadoop/Dockerfile
+  image: marketcloud-hadoop:3.4.3
+  networks:
+    - marketcloud-network
+  init: true
+
+services:
+
+  master:
+    <<: *hadoop-common
+    container_name: marketcloud-master
+    hostname: master
+    command: ["${MASTER_ROLE:-master}"]
+    ports:
+      - "127.0.0.1:9870:9870"
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - namenode-data:/data/namenode
+      - ./hadoop/config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ./hadoop/config/hadoop-env.sh:/opt/hadoop/etc/hadoop/hadoop-env.sh:ro
+      - ./hadoop/config/workers:/opt/hadoop/etc/hadoop/workers:ro
+      - ./processing:/workspace/processing:ro
+      - ./dashboard:/workspace/dashboard:ro
+      - ./results:/workspace/results
+
+  worker1:
+    <<: *hadoop-common
+    container_name: marketcloud-worker1
+    hostname: worker1
+    command: ["${WORKER_ROLE:-worker}"]
+    depends_on:
+      - master
+    volumes:
+      - worker1-data:/data/datanode
+      - ./hadoop/config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ./hadoop/config/hadoop-env.sh:/opt/hadoop/etc/hadoop/hadoop-env.sh:ro
+      - ./hadoop/config/workers:/opt/hadoop/etc/hadoop/workers:ro
+
+  worker2:
+    <<: *hadoop-common
+    container_name: marketcloud-worker2
+    hostname: worker2
+    command: ["${WORKER_ROLE:-worker}"]
+    depends_on:
+      - master
+    volumes:
+      - worker2-data:/data/datanode
+      - ./hadoop/config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hadoop/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./hadoop/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ./hadoop/config/hadoop-env.sh:/opt/hadoop/etc/hadoop/hadoop-env.sh:ro
+      - ./hadoop/config/workers:/opt/hadoop/etc/hadoop/workers:ro
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/dashboard/Dockerfile
+    image: marketcloud-dashboard:1.0
+    container_name: marketcloud-dashboard
+    hostname: dashboard
+    profiles:
+      - dashboard
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      RESULTS_DIR: /app/results
+      HDFS_URL: http://master:9870
+      YARN_URL: http://master:8088
+    volumes:
+      - ./results:/app/results:ro
+    networks:
+      - marketcloud-network
+
+networks:
+  marketcloud-network:
+    name: marketcloud-network
+    driver: bridge
+
+volumes:
+  namenode-data:
+  worker1-data:
+  worker2-data:
