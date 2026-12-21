@@ -1,31 +1,18 @@
-
-# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
 .pytest_cache/
-
-# Secrets
 .env
 credentials/
-service-account*.json
 *.pem
 *.key
 .streamlit/secrets.toml
-
-# Generated data
 processing/data/raw/
 processing/data/generated/
 processing/data/processed/
-
-# Generated results
 results/*
 !results/.gitkeep
-
-# Logs
 *.log
-
-# IDE
 .vscode/
 .idea/
