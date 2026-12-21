@@ -1,0 +1,17 @@
+#!/bin/bash
+
+export JAVA_HOME=/opt/java
+
+export HADOOP_HOME=/opt/hadoop
+export HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+
+export HADOOP_COMMON_HOME=$HADOOP_HOME
+export HADOOP_HDFS_HOME=$HADOOP_HOME
+export HADOOP_YARN_HOME=$HADOOP_HOME
+export HADOOP_MAPRED_HOME=$HADOOP_HOME
+
+export HADOOP_LOG_DIR=$HADOOP_HOME/logs
+
+export HADOOP_HEAPSIZE_MAX=512
+
+export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
