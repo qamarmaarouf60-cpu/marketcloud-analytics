@@ -1,0 +1,68 @@
+.block-container {
+    max-width: 1500px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #10223B;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] a {
+    color: #EAF2FF !important;
+}
+
+[data-testid="stMetric"] {
+    background: #FFFFFF;
+    padding: 22px;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+[data-testid="stMetricValue"] {
+    color: #0F766E;
+    font-weight: 700;
+    font-size: 1.65rem;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #64748B;
+    font-size: 0.9rem;
+}
+
+h1 {
+    color: #10223B;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    color: #24364B;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+.stPlotlyChart {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+}
+
+.stDownloadButton button {
+    background-color: #0F766E;
+    color: #FFFFFF;
+    border-radius: 8px;
+    border: none;
+}
+
+.stDownloadButton button:hover {
+    background-color: #115E59;
+    color: #FFFFFF;
+}
